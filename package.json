@@ -1,0 +1,62 @@
+{
+  "name": "form0-exporter-bot",
+  "version": "0.1.0",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
+  "description": "Export form0 BuildingPlans as BOT RDF graphs with SHACL validation.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": [
+    "src",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "example": "node scripts/export-example.mjs",
+    "format": "prettier --write \"src/**/*.js\" \"tests/**/*.js\" \"scripts/**/*.mjs\" \"examples/*.json\" package.json README.md SECURITY.md SUPPORT.md CONTRIBUTING.md \".github/workflows/*.yml\"",
+    "format:check": "prettier --check \"src/**/*.js\" \"tests/**/*.js\" \"scripts/**/*.mjs\" \"examples/*.json\" package.json README.md SECURITY.md SUPPORT.md CONTRIBUTING.md \".github/workflows/*.yml\"",
+    "package:check": "node scripts/check-package-contents.mjs",
+    "security:audit:prod": "npm audit --omit=dev --omit=peer --audit-level=high",
+    "check": "npm run format:check && npm test",
+    "release:check": "npm run check && npm run security:audit:prod && npm run package:check"
+  },
+  "keywords": [
+    "form0",
+    "paqu-io",
+    "building-plan",
+    "building-topology-ontology",
+    "bim",
+    "rdf",
+    "shacl",
+    "turtle",
+    "semantic-web",
+    "linked-data"
+  ],
+  "author": "paqu technologies <hello@paqu.io> (https://paqu.io/)",
+  "contributors": [
+    {
+      "name": "aragornii"
+    }
+  ],
+  "license": "MIT",
+  "funding": "https://opencollective.com/form0",
+  "dependencies": {
+    "n3": "^2.13.12",
+    "rdf-validate-shacl": "^0.7.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.5.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/paqu-io/form0-exporter-bot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/paqu-io/form0-exporter-bot/issues"
+  },
+  "homepage": "https://form0.dev"
+}

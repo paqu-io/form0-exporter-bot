@@ -1,0 +1,1157 @@
+{
+  "format": "building-plan-geometry",
+  "version": 1,
+  "unit": "m",
+  "axes": "x-right-y-down",
+  "source": {
+    "recordId": "staggered-rooms",
+    "recordVersion": 1,
+    "sectionKey": "plan",
+    "ownerId": "staggered-rooms"
+  },
+  "floors": [
+    {
+      "id": "acceptance-subject-1",
+      "name": "Ground floor",
+      "elevation": 0,
+      "clearHeight": 3,
+      "attributes": {
+        "floor_interior_wall_thickness": 0.2,
+        "floor_exterior_wall_thickness": 0.2,
+        "floor_note": "Keep this earlier floor answer"
+      },
+      "rooms": [
+        {
+          "id": "acceptance-subject-2",
+          "name": "Bedroom",
+          "elevation": 0,
+          "clearHeight": 3,
+          "outline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 5,
+              "y": 0
+            },
+            {
+              "x": 5,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 3
+            },
+            {
+              "x": 0,
+              "y": 3
+            }
+          ],
+          "faces": [
+            {
+              "id": "acceptance-subject-12",
+              "wallId": "acceptance-subject-11",
+              "sideId": "acceptance-subject-14",
+              "spans": [
+                {
+                  "segmentId": "acceptance-subject-15",
+                  "edgeIndex": 0,
+                  "wallInterval": [0, 5],
+                  "edgeInterval": [0, 5],
+                  "direction": 1
+                }
+              ]
+            },
+            {
+              "id": "acceptance-subject-17",
+              "wallId": "acceptance-subject-16",
+              "sideId": "acceptance-subject-19",
+              "spans": [
+                {
+                  "segmentId": "acceptance-subject-20",
+                  "edgeIndex": 1,
+                  "wallInterval": [0, 3],
+                  "edgeInterval": [0, 3],
+                  "direction": 1
+                }
+              ]
+            },
+            {
+              "id": "acceptance-subject-22",
+              "wallId": "acceptance-subject-21",
+              "sideId": "acceptance-subject-24",
+              "spans": [
+                {
+                  "segmentId": "acceptance-subject-25",
+                  "edgeIndex": 2,
+                  "wallInterval": [0, 2],
+                  "edgeInterval": [0, 2],
+                  "direction": 1
+                }
+              ]
+            },
+            {
+              "id": "acceptance-subject-80",
+              "wallId": "acceptance-subject-90",
+              "sideId": "acceptance-subject-92",
+              "spans": [
+                {
+                  "segmentId": "acceptance-subject-84",
+                  "edgeIndex": 3,
+                  "wallInterval": [0, 3],
+                  "edgeInterval": [0, 3],
+                  "direction": 1
+                }
+              ]
+            },
+            {
+              "id": "acceptance-subject-27",
+              "wallId": "acceptance-subject-26",
+              "sideId": "acceptance-subject-29",
+              "spans": [
+                {
+                  "segmentId": "acceptance-subject-30",
+                  "edgeIndex": 4,
+                  "wallInterval": [0, 3],
+                  "edgeInterval": [0, 3],
+                  "direction": 1
+                }
+              ]
+            }
+          ],
+          "columns": [],
+          "beams": [],
+          "objects": []
+        },
+        {
+          "id": "acceptance-subject-35",
+          "name": "Bedroom",
+          "elevation": 0,
+          "clearHeight": 3,
+          "outline": [
+            {
+              "x": 3,
+              "y": 3.2
+            },
+            {
+              "x": 5,
+              "y": 3.2
+            },
+            {
+              "x": 8,
+              "y": 3.2
+            },
+            {
+              "x": 8,
+              "y": 6.2
+            },
+            {
+              "x": 3,
+              "y": 6.2
+            }
+          ],
+          "faces": [
+            {
+              "id": "acceptance-subject-45",
+              "wallId": "acceptance-subject-21",
+              "sideId": "acceptance-subject-23",
+              "spans": [
+                {
+                  "segmentId": "acceptance-subject-25",
+                  "edgeIndex": 0,
+                  "wallInterval": [0, 2],
+                  "edgeInterval": [0, 2],
+                  "direction": -1
+                }
+              ]
+            },
+            {
+              "id": "acceptance-subject-73",
+              "wallId": "acceptance-subject-87",
+              "sideId": "acceptance-subject-88",
+              "spans": [
+                {
+                  "segmentId": "acceptance-subject-83",
+                  "edgeIndex": 1,
+                  "wallInterval": [0, 3],
+                  "edgeInterval": [0, 3],
+                  "direction": -1
+                }
+              ]
+            },
+            {
+              "id": "acceptance-subject-50",
+              "wallId": "acceptance-subject-49",
+              "sideId": "acceptance-subject-52",
+              "spans": [
+                {
+                  "segmentId": "acceptance-subject-53",
+                  "edgeIndex": 2,
+                  "wallInterval": [0, 3],
+                  "edgeInterval": [0, 3],
+                  "direction": 1
+                }
+              ]
+            },
+            {
+              "id": "acceptance-subject-55",
+              "wallId": "acceptance-subject-54",
+              "sideId": "acceptance-subject-57",
+              "spans": [
+                {
+                  "segmentId": "acceptance-subject-58",
+                  "edgeIndex": 3,
+                  "wallInterval": [0, 5],
+                  "edgeInterval": [0, 5],
+                  "direction": 1
+                }
+              ]
+            },
+            {
+              "id": "acceptance-subject-60",
+              "wallId": "acceptance-subject-59",
+              "sideId": "acceptance-subject-62",
+              "spans": [
+                {
+                  "segmentId": "acceptance-subject-63",
+                  "edgeIndex": 4,
+                  "wallInterval": [0, 3],
+                  "edgeInterval": [0, 3],
+                  "direction": 1
+                }
+              ]
+            }
+          ],
+          "columns": [],
+          "beams": [],
+          "objects": []
+        }
+      ],
+      "walls": [
+        {
+          "id": "acceptance-subject-11",
+          "name": "W1",
+          "axis": {
+            "id": "acceptance-subject-15",
+            "start": {
+              "x": 0,
+              "y": -0.1
+            },
+            "end": {
+              "x": 5,
+              "y": -0.1
+            }
+          },
+          "thickness": 0.2,
+          "height": 3,
+          "exposure": "exterior",
+          "footprints": [
+            [
+              {
+                "x": 0,
+                "y": -0.2
+              },
+              {
+                "x": 5,
+                "y": -0.2
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            [
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": -0.2
+              },
+              {
+                "x": 5.2,
+                "y": -0.2
+              },
+              {
+                "x": 5.2,
+                "y": 0
+              }
+            ]
+          ],
+          "sides": [
+            {
+              "id": "acceptance-subject-13",
+              "sign": -1,
+              "roomId": null
+            },
+            {
+              "id": "acceptance-subject-14",
+              "sign": 1,
+              "roomId": "acceptance-subject-2"
+            }
+          ],
+          "openings": [],
+          "beams": [],
+          "attributes": {
+            "material": "Masonry"
+          }
+        },
+        {
+          "id": "acceptance-subject-16",
+          "name": "W2",
+          "axis": {
+            "id": "acceptance-subject-20",
+            "start": {
+              "x": 5.1,
+              "y": 0
+            },
+            "end": {
+              "x": 5.1,
+              "y": 3
+            }
+          },
+          "thickness": 0.2,
+          "height": 3,
+          "exposure": "exterior",
+          "footprints": [
+            [
+              {
+                "x": 5.2,
+                "y": 0
+              },
+              {
+                "x": 5.2,
+                "y": 3
+              },
+              {
+                "x": 5,
+                "y": 3
+              },
+              {
+                "x": 5,
+                "y": 0
+              }
+            ],
+            [
+              {
+                "x": 5,
+                "y": 3
+              },
+              {
+                "x": 5.2,
+                "y": 3
+              },
+              {
+                "x": 5.2,
+                "y": 3.2
+              },
+              {
+                "x": 5,
+                "y": 3.2
+              }
+            ]
+          ],
+          "sides": [
+            {
+              "id": "acceptance-subject-18",
+              "sign": -1,
+              "roomId": null
+            },
+            {
+              "id": "acceptance-subject-19",
+              "sign": 1,
+              "roomId": "acceptance-subject-2"
+            }
+          ],
+          "openings": [],
+          "beams": [],
+          "attributes": {
+            "material": "Masonry"
+          }
+        },
+        {
+          "id": "acceptance-subject-87",
+          "name": "W3.1",
+          "axis": {
+            "id": "acceptance-subject-83",
+            "start": {
+              "x": 8,
+              "y": 3.1
+            },
+            "end": {
+              "x": 5,
+              "y": 3.1
+            }
+          },
+          "thickness": 0.2,
+          "height": 3,
+          "exposure": "exterior",
+          "footprints": [
+            [
+              {
+                "x": 8,
+                "y": 3.2
+              },
+              {
+                "x": 5,
+                "y": 3.2
+              },
+              {
+                "x": 5,
+                "y": 3
+              },
+              {
+                "x": 8,
+                "y": 3
+              }
+            ],
+            [
+              {
+                "x": 8,
+                "y": 3.2
+              },
+              {
+                "x": 8,
+                "y": 3
+              },
+              {
+                "x": 8.2,
+                "y": 3
+              },
+              {
+                "x": 8.2,
+                "y": 3.2
+              }
+            ]
+          ],
+          "sides": [
+            {
+              "id": "acceptance-subject-88",
+              "sign": -1,
+              "roomId": "acceptance-subject-35"
+            },
+            {
+              "id": "acceptance-subject-89",
+              "sign": 1,
+              "roomId": null
+            }
+          ],
+          "openings": [],
+          "beams": [],
+          "attributes": {
+            "material": "Masonry"
+          }
+        },
+        {
+          "id": "acceptance-subject-21",
+          "name": "W3",
+          "axis": {
+            "id": "acceptance-subject-25",
+            "start": {
+              "x": 5,
+              "y": 3.1
+            },
+            "end": {
+              "x": 3,
+              "y": 3.1
+            }
+          },
+          "thickness": 0.2,
+          "height": 3,
+          "exposure": "interior",
+          "footprints": [
+            [
+              {
+                "x": 5,
+                "y": 3.2
+              },
+              {
+                "x": 3,
+                "y": 3.2
+              },
+              {
+                "x": 3,
+                "y": 3
+              },
+              {
+                "x": 5,
+                "y": 3
+              }
+            ]
+          ],
+          "sides": [
+            {
+              "id": "acceptance-subject-23",
+              "sign": -1,
+              "roomId": "acceptance-subject-35"
+            },
+            {
+              "id": "acceptance-subject-24",
+              "sign": 1,
+              "roomId": "acceptance-subject-2"
+            }
+          ],
+          "openings": [
+            {
+              "id": "acceptance-subject-93",
+              "type": "door",
+              "name": "Shared door",
+              "segmentId": "acceptance-subject-25",
+              "offset": 0.5,
+              "width": 0.9,
+              "height": 2,
+              "sillHeight": null
+            }
+          ],
+          "beams": [],
+          "attributes": {
+            "material": "Masonry"
+          }
+        },
+        {
+          "id": "acceptance-subject-90",
+          "name": "W3.2",
+          "axis": {
+            "id": "acceptance-subject-84",
+            "start": {
+              "x": 3,
+              "y": 3.1
+            },
+            "end": {
+              "x": 0,
+              "y": 3.1
+            }
+          },
+          "thickness": 0.2,
+          "height": 3,
+          "exposure": "exterior",
+          "footprints": [
+            [
+              {
+                "x": 3,
+                "y": 3.2
+              },
+              {
+                "x": 0,
+                "y": 3.2
+              },
+              {
+                "x": 0,
+                "y": 3
+              },
+              {
+                "x": 3,
+                "y": 3
+              }
+            ],
+            [
+              {
+                "x": 0,
+                "y": 3
+              },
+              {
+                "x": 0,
+                "y": 3.2
+              },
+              {
+                "x": -0.2,
+                "y": 3.2
+              },
+              {
+                "x": -0.2,
+                "y": 3
+              }
+            ]
+          ],
+          "sides": [
+            {
+              "id": "acceptance-subject-91",
+              "sign": -1,
+              "roomId": null
+            },
+            {
+              "id": "acceptance-subject-92",
+              "sign": 1,
+              "roomId": "acceptance-subject-2"
+            }
+          ],
+          "openings": [],
+          "beams": [],
+          "attributes": {
+            "material": "Masonry"
+          }
+        },
+        {
+          "id": "acceptance-subject-26",
+          "name": "W4",
+          "axis": {
+            "id": "acceptance-subject-30",
+            "start": {
+              "x": -0.1,
+              "y": 3
+            },
+            "end": {
+              "x": -0.1,
+              "y": 0
+            }
+          },
+          "thickness": 0.2,
+          "height": 3,
+          "exposure": "exterior",
+          "footprints": [
+            [
+              {
+                "x": -0.2,
+                "y": 3
+              },
+              {
+                "x": -0.2,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 3
+              }
+            ],
+            [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": -0.2,
+                "y": 0
+              },
+              {
+                "x": -0.2,
+                "y": -0.2
+              },
+              {
+                "x": 0,
+                "y": -0.2
+              }
+            ]
+          ],
+          "sides": [
+            {
+              "id": "acceptance-subject-28",
+              "sign": -1,
+              "roomId": null
+            },
+            {
+              "id": "acceptance-subject-29",
+              "sign": 1,
+              "roomId": "acceptance-subject-2"
+            }
+          ],
+          "openings": [],
+          "beams": [],
+          "attributes": {
+            "material": "Masonry"
+          }
+        },
+        {
+          "id": "acceptance-subject-49",
+          "name": "W6",
+          "axis": {
+            "id": "acceptance-subject-53",
+            "start": {
+              "x": 8.1,
+              "y": 3.2
+            },
+            "end": {
+              "x": 8.1,
+              "y": 6.2
+            }
+          },
+          "thickness": 0.2,
+          "height": 3,
+          "exposure": "exterior",
+          "footprints": [
+            [
+              {
+                "x": 8.2,
+                "y": 3.2
+              },
+              {
+                "x": 8.2,
+                "y": 6.2
+              },
+              {
+                "x": 8,
+                "y": 6.2
+              },
+              {
+                "x": 8,
+                "y": 3.2
+              }
+            ],
+            [
+              {
+                "x": 8,
+                "y": 6.2
+              },
+              {
+                "x": 8.2,
+                "y": 6.2
+              },
+              {
+                "x": 8.2,
+                "y": 6.4
+              },
+              {
+                "x": 8,
+                "y": 6.4
+              }
+            ]
+          ],
+          "sides": [
+            {
+              "id": "acceptance-subject-51",
+              "sign": -1,
+              "roomId": null
+            },
+            {
+              "id": "acceptance-subject-52",
+              "sign": 1,
+              "roomId": "acceptance-subject-35"
+            }
+          ],
+          "openings": [],
+          "beams": [],
+          "attributes": {
+            "material": "Masonry"
+          }
+        },
+        {
+          "id": "acceptance-subject-54",
+          "name": "W7",
+          "axis": {
+            "id": "acceptance-subject-58",
+            "start": {
+              "x": 8,
+              "y": 6.3
+            },
+            "end": {
+              "x": 3,
+              "y": 6.3
+            }
+          },
+          "thickness": 0.2,
+          "height": 3,
+          "exposure": "exterior",
+          "footprints": [
+            [
+              {
+                "x": 8,
+                "y": 6.4
+              },
+              {
+                "x": 3,
+                "y": 6.4
+              },
+              {
+                "x": 3,
+                "y": 6.2
+              },
+              {
+                "x": 8,
+                "y": 6.2
+              }
+            ],
+            [
+              {
+                "x": 3,
+                "y": 6.2
+              },
+              {
+                "x": 3,
+                "y": 6.4
+              },
+              {
+                "x": 2.8,
+                "y": 6.4
+              },
+              {
+                "x": 2.8,
+                "y": 6.2
+              }
+            ]
+          ],
+          "sides": [
+            {
+              "id": "acceptance-subject-56",
+              "sign": -1,
+              "roomId": null
+            },
+            {
+              "id": "acceptance-subject-57",
+              "sign": 1,
+              "roomId": "acceptance-subject-35"
+            }
+          ],
+          "openings": [],
+          "beams": [],
+          "attributes": {
+            "material": "Masonry"
+          }
+        },
+        {
+          "id": "acceptance-subject-59",
+          "name": "W8",
+          "axis": {
+            "id": "acceptance-subject-63",
+            "start": {
+              "x": 2.9,
+              "y": 6.2
+            },
+            "end": {
+              "x": 2.9,
+              "y": 3.2
+            }
+          },
+          "thickness": 0.2,
+          "height": 3,
+          "exposure": "exterior",
+          "footprints": [
+            [
+              {
+                "x": 2.8,
+                "y": 6.2
+              },
+              {
+                "x": 2.8,
+                "y": 3.2
+              },
+              {
+                "x": 3,
+                "y": 3.2
+              },
+              {
+                "x": 3,
+                "y": 6.2
+              }
+            ],
+            [
+              {
+                "x": 3,
+                "y": 3.2
+              },
+              {
+                "x": 2.8,
+                "y": 3.2
+              },
+              {
+                "x": 2.8,
+                "y": 3
+              },
+              {
+                "x": 3,
+                "y": 3
+              }
+            ]
+          ],
+          "sides": [
+            {
+              "id": "acceptance-subject-61",
+              "sign": -1,
+              "roomId": null
+            },
+            {
+              "id": "acceptance-subject-62",
+              "sign": 1,
+              "roomId": "acceptance-subject-35"
+            }
+          ],
+          "openings": [],
+          "beams": [],
+          "attributes": {
+            "material": "Masonry"
+          }
+        }
+      ],
+      "wallJunctions": [
+        {
+          "id": "junction-1",
+          "contact": {
+            "x": 5.1,
+            "y": 0
+          },
+          "axisIntersection": {
+            "x": 5.1,
+            "y": -0.1
+          },
+          "walls": [
+            {
+              "wallId": "acceptance-subject-11",
+              "segmentId": "acceptance-subject-15",
+              "station": 5.1
+            },
+            {
+              "wallId": "acceptance-subject-16",
+              "segmentId": "acceptance-subject-20",
+              "station": 0
+            }
+          ]
+        },
+        {
+          "id": "junction-2",
+          "contact": {
+            "x": 0,
+            "y": -0.1
+          },
+          "axisIntersection": {
+            "x": -0.1,
+            "y": -0.1
+          },
+          "walls": [
+            {
+              "wallId": "acceptance-subject-11",
+              "segmentId": "acceptance-subject-15",
+              "station": 0
+            },
+            {
+              "wallId": "acceptance-subject-26",
+              "segmentId": "acceptance-subject-30",
+              "station": 3.1
+            }
+          ]
+        },
+        {
+          "id": "junction-3",
+          "contact": {
+            "x": 5.1,
+            "y": 3.1
+          },
+          "axisIntersection": {
+            "x": 5.1,
+            "y": 3.1
+          },
+          "walls": [
+            {
+              "wallId": "acceptance-subject-16",
+              "segmentId": "acceptance-subject-20",
+              "station": 3.1
+            },
+            {
+              "wallId": "acceptance-subject-87",
+              "segmentId": "acceptance-subject-83",
+              "station": 2.9
+            }
+          ]
+        },
+        {
+          "id": "junction-4",
+          "contact": {
+            "x": 5,
+            "y": 3.1
+          },
+          "axisIntersection": {
+            "x": 5.1,
+            "y": 3.1
+          },
+          "walls": [
+            {
+              "wallId": "acceptance-subject-16",
+              "segmentId": "acceptance-subject-20",
+              "station": 3.1
+            },
+            {
+              "wallId": "acceptance-subject-21",
+              "segmentId": "acceptance-subject-25",
+              "station": 0
+            }
+          ]
+        },
+        {
+          "id": "junction-5",
+          "contact": {
+            "x": 5,
+            "y": 3.1
+          },
+          "axisIntersection": null,
+          "walls": [
+            {
+              "wallId": "acceptance-subject-87",
+              "segmentId": "acceptance-subject-83",
+              "station": 3
+            },
+            {
+              "wallId": "acceptance-subject-21",
+              "segmentId": "acceptance-subject-25",
+              "station": 0
+            }
+          ]
+        },
+        {
+          "id": "junction-6",
+          "contact": {
+            "x": 8.1,
+            "y": 3.2
+          },
+          "axisIntersection": {
+            "x": 8.1,
+            "y": 3.1
+          },
+          "walls": [
+            {
+              "wallId": "acceptance-subject-87",
+              "segmentId": "acceptance-subject-83",
+              "station": -0.1
+            },
+            {
+              "wallId": "acceptance-subject-49",
+              "segmentId": "acceptance-subject-53",
+              "station": 0
+            }
+          ]
+        },
+        {
+          "id": "junction-7",
+          "contact": {
+            "x": 3,
+            "y": 3.1
+          },
+          "axisIntersection": null,
+          "walls": [
+            {
+              "wallId": "acceptance-subject-21",
+              "segmentId": "acceptance-subject-25",
+              "station": 2
+            },
+            {
+              "wallId": "acceptance-subject-90",
+              "segmentId": "acceptance-subject-84",
+              "station": 0
+            }
+          ]
+        },
+        {
+          "id": "junction-8",
+          "contact": {
+            "x": 3,
+            "y": 3.1
+          },
+          "axisIntersection": {
+            "x": 2.9,
+            "y": 3.1
+          },
+          "walls": [
+            {
+              "wallId": "acceptance-subject-21",
+              "segmentId": "acceptance-subject-25",
+              "station": 2
+            },
+            {
+              "wallId": "acceptance-subject-59",
+              "segmentId": "acceptance-subject-63",
+              "station": 3.1
+            }
+          ]
+        },
+        {
+          "id": "junction-9",
+          "contact": {
+            "x": -0.1,
+            "y": 3
+          },
+          "axisIntersection": {
+            "x": -0.1,
+            "y": 3.1
+          },
+          "walls": [
+            {
+              "wallId": "acceptance-subject-90",
+              "segmentId": "acceptance-subject-84",
+              "station": 3.1
+            },
+            {
+              "wallId": "acceptance-subject-26",
+              "segmentId": "acceptance-subject-30",
+              "station": 0
+            }
+          ]
+        },
+        {
+          "id": "junction-10",
+          "contact": {
+            "x": 2.9,
+            "y": 3.1
+          },
+          "axisIntersection": {
+            "x": 2.9,
+            "y": 3.1
+          },
+          "walls": [
+            {
+              "wallId": "acceptance-subject-90",
+              "segmentId": "acceptance-subject-84",
+              "station": 0.1
+            },
+            {
+              "wallId": "acceptance-subject-59",
+              "segmentId": "acceptance-subject-63",
+              "station": 3.1
+            }
+          ]
+        },
+        {
+          "id": "junction-11",
+          "contact": {
+            "x": 8,
+            "y": 6.3
+          },
+          "axisIntersection": {
+            "x": 8.1,
+            "y": 6.3
+          },
+          "walls": [
+            {
+              "wallId": "acceptance-subject-49",
+              "segmentId": "acceptance-subject-53",
+              "station": 3.1
+            },
+            {
+              "wallId": "acceptance-subject-54",
+              "segmentId": "acceptance-subject-58",
+              "station": 0
+            }
+          ]
+        },
+        {
+          "id": "junction-12",
+          "contact": {
+            "x": 2.9,
+            "y": 6.2
+          },
+          "axisIntersection": {
+            "x": 2.9,
+            "y": 6.3
+          },
+          "walls": [
+            {
+              "wallId": "acceptance-subject-54",
+              "segmentId": "acceptance-subject-58",
+              "station": 5.1
+            },
+            {
+              "wallId": "acceptance-subject-59",
+              "segmentId": "acceptance-subject-63",
+              "station": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

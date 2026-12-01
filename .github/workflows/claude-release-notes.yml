@@ -1,0 +1,105 @@
+name: Generate Release Notes
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-notes-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare-release:
+    if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout tagged release
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Request release notes and create a draft
+        uses: actions/github-script@v9
+        env:
+          CLAUDE_RELEASE_ACCESS_TOKEN: ${{ secrets.CLAUDE_RELEASE_ACCESS_TOKEN }}
+        with:
+          script: |
+            const { execFileSync } = require('node:child_process');
+            const { readFileSync } = require('node:fs');
+            const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
+            const tag = process.env.GITHUB_REF_NAME;
+            if (tag !== `v${version}`) {
+              throw new Error(`Release tag ${tag} does not match package version ${version}.`);
+            }
+
+            const repo = context.repo;
+            const releases = await github.paginate(github.rest.repos.listReleases, repo);
+            if (releases.some((release) => release.tag_name === tag)) {
+              core.notice(`A GitHub release already exists for ${tag}.`);
+              return;
+            }
+
+            const releaseToken = process.env.CLAUDE_RELEASE_ACCESS_TOKEN;
+            if (!releaseToken) {
+              throw new Error('CLAUDE_RELEASE_ACCESS_TOKEN is required to trigger the Claude issue workflow.');
+            }
+            // An issue opened with GITHUB_TOKEN does not trigger a second workflow.
+            const issueClient = getOctokit(releaseToken);
+            let previousTag;
+            try {
+              previousTag = execFileSync('git', ['describe', '--tags', '--abbrev=0', '--match', 'v[0-9]*', 'HEAD^'], {
+                encoding: 'utf8',
+                stdio: ['ignore', 'pipe', 'ignore'],
+              }).trim();
+            } catch (error) {
+              if (error.status !== 128) throw error;
+            }
+
+            const base = `${context.serverUrl}/${repo.owner}/${repo.repo}`;
+            const encodedTag = encodeURIComponent(tag);
+            const changes = previousTag
+              ? `${base}/compare/${encodeURIComponent(previousTag)}...${encodedTag}`
+              : `${base}/commits/${encodedTag}/`;
+            const title = `Generate Release Notes for ${tag}`;
+            const marker = `<!-- form0-release-notes:${tag} -->`;
+            const issues = await issueClient.paginate(issueClient.rest.issues.listForRepo, {
+              ...repo,
+              state: 'all',
+            });
+            let issue = issues.find((entry) => !entry.pull_request &&
+              entry.title === title && entry.body?.includes(marker));
+            if (!issue) {
+              const { data } = await issueClient.rest.issues.create({
+                ...repo,
+                title,
+                labels: ['release-notes', 'claude-task'],
+                body: [
+                  marker,
+                  `@claude Draft user-facing release notes for **${tag}**.`,
+                  '',
+                  `Review the [tagged changes](${changes}) and base the notes on the actual diff.`,
+                  'Start with "## What\'s Changed", put breaking changes first, and link each change to its commit or pull request.',
+                  'Keep the notes concise and do not publish the release.',
+                ].join('\n'),
+              });
+              issue = data;
+            }
+
+            const { data: release } = await github.rest.repos.createRelease({
+              ...repo,
+              tag_name: tag,
+              name: tag,
+              draft: true,
+              prerelease: version.includes('-'),
+              body: [
+                `Review the [release notes from Claude](${issue.html_url}) and replace this draft text before publishing.`,
+                '',
+                `[View the tagged changes](${changes})`,
+              ].join('\n'),
+            });
+            core.notice(`Draft release created: ${release.html_url}`);

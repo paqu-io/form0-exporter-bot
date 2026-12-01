@@ -1,0 +1,85 @@
+@prefix bot: <https://w3id.org/bot#> .
+@prefix bp: <https://form0.dev/ns/building-plan-bot/v1#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+bp:BuildingShape
+  a sh:NodeShape ;
+  sh:targetClass bot:Building ;
+  sh:property [
+    sh:path bot:hasStorey ;
+    sh:class bot:Storey
+  ] .
+
+bp:StoreyShape
+  a sh:NodeShape ;
+  sh:targetClass bot:Storey ;
+  sh:property [
+    sh:path bot:hasSpace ;
+    sh:class bot:Space
+  ] ;
+  sh:property [
+    sh:path bp:surveysWall ;
+    sh:class bp:SurveyWall
+  ] .
+
+bp:SurveyWallShape
+  a sh:NodeShape ;
+  sh:targetClass bp:SurveyWall ;
+  sh:class bot:Element .
+
+bp:RoomWallInterfaceShape
+  a sh:NodeShape ;
+  sh:targetClass bp:RoomWallInterface ;
+  sh:class bot:Interface ;
+  sh:property [
+    sh:path bot:interfaceOf ;
+    sh:minCount 2 ;
+    sh:maxCount 2 ;
+    sh:nodeKind sh:IRI
+  ] ;
+  sh:property [
+    sh:path bot:interfaceOf ;
+    sh:qualifiedValueShape [ sh:class bot:Space ] ;
+    sh:qualifiedValueShapesDisjoint true ;
+    sh:qualifiedMinCount 1 ;
+    sh:qualifiedMaxCount 1 ;
+    sh:message "A survey room-wall interface must link one space."
+  ] ;
+  sh:property [
+    sh:path bot:interfaceOf ;
+    sh:qualifiedValueShape [ sh:class bp:SurveyWall ] ;
+    sh:qualifiedValueShapesDisjoint true ;
+    sh:qualifiedMinCount 1 ;
+    sh:qualifiedMaxCount 1 ;
+    sh:message "A survey room-wall interface must link one survey wall."
+  ] ;
+  sh:property [
+    sh:path bp:sourceSideId ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:string
+  ] ;
+  sh:property [
+    sh:path bp:hasSpan ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI
+  ] .
+
+bp:HostedOpeningShape
+  a sh:NodeShape ;
+  sh:targetClass bp:HostedOpening ;
+  sh:class bot:Element ;
+  sh:property [
+    sh:path bp:openingKind ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:in ( "door" "window" )
+  ] ;
+  sh:property [
+    sh:path [ sh:inversePath bot:hasSubElement ] ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:class bp:SurveyWall ;
+    sh:message "A survey door or window must have exactly one survey wall host."
+  ] .

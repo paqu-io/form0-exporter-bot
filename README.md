@@ -9,21 +9,25 @@
 </p>
 
 <p align="center">
+  <a href="https://www.npmjs.com/package/form0-exporter-bot"><img alt="npm version" src="https://img.shields.io/npm/v/form0-exporter-bot"></a>
+  <a href="https://www.npmjs.com/package/form0-exporter-bot"><img alt="npm downloads" src="https://img.shields.io/npm/dm/form0-exporter-bot"></a>
   <a href="https://github.com/paqu-io/form0-exporter-bot/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/paqu-io/form0-exporter-bot/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-blue"></a>
+  <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/npm/l/form0-exporter-bot"></a>
   <a href="https://docs.form0.dev"><img alt="Documentation" src="https://img.shields.io/badge/docs-docs.form0.dev-2563eb"></a>
   <a href="https://form0.dev"><img alt="Website" src="https://img.shields.io/badge/site-form0.dev-0f172a"></a>
+  <img alt="npm last update" src="https://img.shields.io/npm/last-update/form0-exporter-bot">
+  <a href="https://socket.dev/npm/package/form0-exporter-bot"><img alt="Socket" src="https://socket.dev/api/badge/npm/package/form0-exporter-bot"></a>
 </p>
+
+> [!NOTE]
+> form0 is in active development. Releases before 1.0 may include breaking changes. Pin your
+> versions and review the release notes when upgrading.
 
 `form0-exporter-bot` is a Node.js library that exports surveyed building topology using the
 [Building Topology Ontology (BOT)](https://w3c-lbd-cg.github.io/bot/). It accepts compact
 BuildingPlan JSON and returns RDF in Turtle after validating the instance graph with the
 bundled [form0 SHACL profile](./src/building-plan-bot.shacl.ttl). It does not change the
 saved record or require a graph database.
-
-> [!NOTE]
-> The initial package is available from this checkout. There is no npm release or
-> form0-cli or Reform integration yet.
 
 ## 📦 Installation
 
@@ -175,6 +179,10 @@ notes before publishing the release; pushing the tag alone does not publish to n
 ## 🤝 Support and contributing
 
 See [Support](./SUPPORT.md), [Contributing](./CONTRIBUTING.md), and [Security](./SECURITY.md).
+
+If you find form0 ecosystem useful, a ⭐ on GitHub or a mention
+in your project would be greatly appreciated.
+It helps others discover the project!
 
 ## 📄 License
 

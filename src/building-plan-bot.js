@@ -1,13 +1,14 @@
 import { DataFactory, Store, Writer } from 'n3';
 import {
-  checkPlanFormat,
   indexRows,
   isInterval,
   isSourceId,
+  readHttpIri,
   readScopeIri,
   requireInput,
 } from './plan-input.js';
 import { toDiagnostics, validateBuildingPlanGraph } from './profile.js';
+import { readSourceSnapshot } from './source-snapshot.js';
 
 const { namedNode, literal } = DataFactory;
 export const prefixes = {
@@ -21,9 +22,8 @@ const BOT_VERSION = 'https://w3id.org/bot-0.3.2';
 const term = (prefix, name) => namedNode(prefixes[prefix] + name);
 const idPath = (id) => 'id-' + encodeURIComponent(id);
 
-export function projectBuildingPlan(plan, options) {
-  checkPlanFormat(plan);
-
+export function projectBuildingPlan(input, options) {
+  const { plan, sha256 } = readSourceSnapshot(input);
   const scope = readScopeIri(options?.scopeIri);
   const dataset = new Store();
   const link = (subject, prefix, property, object) =>
@@ -37,11 +37,28 @@ export function projectBuildingPlan(plan, options) {
   const building = namedNode(scope + '/building');
   type(building, 'bot', 'Building');
   link(building, 'bp', 'botVersion', namedNode(BOT_VERSION));
+  value(building, 'sourcePlanSha256', sha256);
+  if (options.sourceRevision != null) {
+    requireInput(
+      isSourceId(options.sourceRevision),
+      ['sourceRevision'],
+      'Expected a non-empty source revision identifier.'
+    );
+    value(building, 'sourceRecordRevision', options.sourceRevision);
+  }
+  if (options.sourcePlanIri != null) {
+    const sourceIri = readHttpIri(
+      options.sourcePlanIri,
+      'sourcePlanIri',
+      'Supply an absolute HTTP(S) IRI for the matching compact plan, without credentials.'
+    );
+    link(building, 'bp', 'sourceCompactPlan', namedNode(sourceIri));
+  }
   for (const [key, property] of [
     ['recordId', 'sourceRecordId'],
     ['sectionKey', 'sourceSectionKey'],
     ['ownerId', 'sourceOwnerId'],
-    ['recordVersion', 'sourceRecordRevision'],
+    ['recordVersion', 'sourceRecordVersion'],
   ]) {
     const sourceValue = plan.source?.[key];
     if (sourceValue == null) continue;
@@ -185,7 +202,8 @@ export function projectBuildingPlan(plan, options) {
 /**
  * Project a compact BuildingPlan v1 export to Turtle and validate the instance graph offline.
  * @param {object} plan Compact plan from form0-core exportBuildingPlanGeometry.
- * @param {{scopeIri: string}} options Scope to distinguish this plan from other exports.
+ * @param {{scopeIri: string, sourceRevision?: string, sourcePlanIri?: string}} options
+ * Stable plan scope, optional authoritative revision ID, and optional compact snapshot IRI.
  * @returns {Promise<{conforms: boolean, diagnostics: object[], turtle: string | null}>}
  * @throws {TypeError} Invalid input; includes code and path.
  */

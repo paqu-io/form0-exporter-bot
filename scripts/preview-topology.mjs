@@ -61,9 +61,16 @@ export function readTopology(turtle) {
     return { ...describe(storey), rooms, walls: sorted(walls) };
   });
 
+  const planSha256 = source(building, 'sourcePlanSha256');
+  const recordRevision = source(building, 'sourceRecordRevision');
+  // Before the snapshot digest was added, the preview's revision field held only the supplied version.
   return {
     recordId: source(building, 'sourceRecordId'),
-    revision: source(building, 'sourceRecordRevision'),
+    recordVersion:
+      source(building, 'sourceRecordVersion') ?? (planSha256 ? undefined : recordRevision),
+    revision: planSha256 ? recordRevision : undefined,
+    planSha256,
+    sourcePlanIri: links(building, 'bp', 'sourceCompactPlan')[0]?.value,
     storeys: sorted(storeys),
   };
 }

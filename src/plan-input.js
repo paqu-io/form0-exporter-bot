@@ -24,19 +24,25 @@ function indexRows(rows, path) {
   return index;
 }
 
-function readScopeIri(value) {
+function readHttpIri(value, key, message) {
   const url = typeof value === 'string' && URL.canParse(value) ? new URL(value) : null;
   requireInput(
     url &&
       (url.protocol === 'https:' || url.protocol === 'http:') &&
       !url.username &&
-      !url.password &&
-      !url.href.includes('?') &&
-      !url.href.includes('#'),
-    ['scopeIri'],
-    'Supply an absolute HTTP(S) plan scope without credentials, a query, or a fragment.'
+      !url.password,
+    [key],
+    message
   );
-  return url.href.replace(/\/+$/, '');
+  return url.href;
+}
+
+function readScopeIri(value) {
+  const message =
+    'Supply an absolute HTTP(S) plan scope without credentials, a query, or a fragment.';
+  const iri = readHttpIri(value, 'scopeIri', message);
+  requireInput(!iri.includes('?') && !iri.includes('#'), ['scopeIri'], message);
+  return iri.replace(/\/+$/, '');
 }
 
 function isInterval(value) {
@@ -49,7 +55,7 @@ function isInterval(value) {
   );
 }
 
-export { indexRows, isInterval, isSourceId, readScopeIri, requireInput };
+export { indexRows, isInterval, isSourceId, readHttpIri, readScopeIri, requireInput };
 
 export function checkPlanFormat(plan) {
   requireInput(

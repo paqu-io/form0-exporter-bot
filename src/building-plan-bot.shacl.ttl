@@ -9,6 +9,17 @@ bp:BuildingShape
   sh:property [
     sh:path bot:hasStorey ;
     sh:class bot:Storey
+  ] ;
+  sh:property [
+    sh:path bp:sourcePlanSha256 ;
+    sh:datatype xsd:string ;
+    sh:pattern "^[0-9a-f]{64}$" ;
+    sh:maxCount 1
+  ] ;
+  sh:property [
+    sh:path bp:sourceCompactPlan ;
+    sh:nodeKind sh:IRI ;
+    sh:maxCount 1
   ] .
 
 bp:StoreyShape

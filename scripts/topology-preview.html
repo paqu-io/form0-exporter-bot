@@ -273,6 +273,9 @@
         <div>
           <h1>BuildingPlan topology</h1>
           <p id="source" class="muted source" hidden></p>
+          <details id="snapshot" class="source" hidden>
+            <summary>Source snapshot</summary>
+          </details>
         </div>
         <label id="storey-picker" class="storey-picker" for="storey">
           Storey
@@ -506,14 +509,26 @@
       }
 
       const source = find('source');
-      if (data.recordId || data.revision) {
+      if (data.recordId || data.recordVersion || data.revision) {
         source.textContent = [
           data.recordId ? 'Record: ' + data.recordId : null,
-          data.revision ? 'Revision: ' + data.revision : null,
+          data.recordVersion ? 'Record version: ' + data.recordVersion : null,
+          data.revision ? 'Source revision: ' + data.revision : null,
         ]
           .filter(Boolean)
           .join(' · ');
         source.hidden = false;
+      }
+      const snapshot = find('snapshot');
+      for (const [label, value] of [
+        ['Compact plan SHA-256', data.planSha256],
+        ['Compact plan IRI', data.sourcePlanIri],
+      ]) {
+        if (!value) continue;
+        const row = element('p', 'muted');
+        row.append(document.createTextNode(label + ': '), element('code', '', value));
+        snapshot.append(row);
+        snapshot.hidden = false;
       }
       if (data.storeys.length) {
         const storeyNames = repeatedNames(data.storeys);

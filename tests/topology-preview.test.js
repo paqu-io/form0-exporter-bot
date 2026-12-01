@@ -14,7 +14,9 @@ const { turtle } = await convertBuildingPlanToBot(fixture, { scopeIri });
 test('preview keeps the shared wall, rooms, interfaces and recorded spans by source identity', () => {
   const view = readTopology(turtle);
   assert.equal(view.recordId, fixture.source.recordId);
-  assert.equal(view.revision, String(fixture.source.recordVersion));
+  assert.equal(view.recordVersion, String(fixture.source.recordVersion));
+  assert.equal(view.revision, undefined);
+  assert.match(view.planSha256, /^[a-f0-9]{64}$/);
   assert.equal(view.storeys.length, 1);
   const [storey] = view.storeys;
   const [floor] = fixture.floors;
@@ -47,6 +49,28 @@ test('preview keeps the shared wall, rooms, interfaces and recorded spans by sou
       }))
     );
   }
+});
+
+test('preview distinguishes authoritative revisions from versions in earlier prototype exports', async () => {
+  const legacy = readTopology(`
+    @prefix bot: <https://w3id.org/bot#> .
+    @prefix bp: <https://form0.dev/ns/building-plan-bot/v1#> .
+    <https://survey.example.org/old-building> a bot:Building ;
+      bp:sourceRecordRevision 1 .
+  `);
+  assert.equal(legacy.recordVersion, '1');
+  assert.equal(legacy.revision, undefined);
+
+  const options = {
+    scopeIri,
+    sourceRevision: 'second-revision',
+    sourcePlanIri: 'https://survey.example.org/artifacts/plan-2.json',
+  };
+  const result = await convertBuildingPlanToBot(fixture, options);
+  const current = readTopology(result.turtle);
+  assert.equal(current.recordVersion, String(fixture.source.recordVersion));
+  assert.equal(current.revision, options.sourceRevision);
+  assert.equal(current.sourcePlanIri, options.sourcePlanIri);
 });
 
 test('short and explicit numeric datatypes produce the same preview', async () => {

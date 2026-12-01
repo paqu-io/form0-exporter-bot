@@ -123,6 +123,19 @@ The IRI is used for naming, never fetched. Giving two exports the same scope
 tells RDF consumers to treat corresponding resource IRIs as the same
 resources; it does not reconcile different surveys of one physical building.
 
+The graph records the supplied `source.recordVersion` as `bp:sourceRecordVersion`.
+That value can default to `1` and is not proof of an exact revision. The exporter
+also adds `bp:sourcePlanSha256`, the SHA-256 of the UTF-8 compact plan JSON with
+object keys sorted recursively and array order preserved. It fingerprints the
+compact plan, including its source metadata, not the original form record or
+the raw file bytes. Reformatting the JSON does not change this digest.
+
+If the caller has an authoritative snapshot ID, pass `sourceRevision` to emit
+`bp:sourceRecordRevision`. Independently, pass `sourcePlanIri` (an absolute
+HTTP(S) IRI) to link the exact compact JSON with `bp:sourceCompactPlan`.
+The exporter does not fetch or verify that IRI. None of these options affects
+building, storey, room, wall, or opening IRIs.
+
 Invalid input rejects with a `TypeError`, `code: 'invalid_building_plan'`, and a
 source `path`. A projected graph that fails SHACL returns `conforms: false`,
 `turtle: null`, and diagnostics with the focus resource, SHACL path, shape,

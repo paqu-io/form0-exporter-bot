@@ -20,9 +20,10 @@ const byLabel = (graph, name) => graph.getSubjects(term('rdfs', 'label'), litera
 const bySourceId = (graph, id) => graph.getSubjects(term('bp', 'sourceId'), literal(id));
 const parse = (turtle) => new Store(new Parser({ format: 'Turtle' }).parse(turtle));
 
-async function exportGraph(plan, scope = scopeIri) {
+async function exportGraph(plan, options = {}) {
   const { conforms, diagnostics, turtle } = await convertBuildingPlanToBot(plan, {
-    scopeIri: scope,
+    scopeIri,
+    ...options,
   });
   assert.equal(conforms, true, JSON.stringify(diagnostics));
   assert.deepEqual(diagnostics, []);
@@ -90,7 +91,7 @@ test('round-trips the saved staggered plan: two interfaces to W3 with one door h
   assert.equal(graph.countQuads(null, term('bot', 'containsElement'), null), 0);
 });
 
-test('rejects unsupported input formats and a missing or unsuitable plan scope', async () => {
+test('rejects unsupported input formats and unsuitable identity options', async () => {
   for (const plan of [null, { version: 2 }, { form_values: {} }, { ...fixture, unit: 'mm' }]) {
     await assert.rejects(convertBuildingPlanToBot(plan, { scopeIri }), {
       code: 'invalid_building_plan',
@@ -101,6 +102,12 @@ test('rejects unsupported input formats and a missing or unsuitable plan scope',
     await assert.rejects(convertBuildingPlanToBot(fixture, { scopeIri: scope }), {
       code: 'invalid_building_plan',
       path: ['scopeIri'],
+    });
+  }
+  for (const options of [{ sourceRevision: '' }, { sourcePlanIri: '/relative/plan.json' }]) {
+    await assert.rejects(convertBuildingPlanToBot(fixture, { scopeIri, ...options }), {
+      code: 'invalid_building_plan',
+      path: Object.keys(options),
     });
   }
 });
@@ -229,7 +236,7 @@ test('a contact on an open free-wall path does not assert room boundary adjacenc
 test('IDs are scoped by plan and storey, not by revision, labels, or coincident local IDs', async () => {
   const original = await exportGraph(fixture);
   const [wall] = byLabel(original, 'W3');
-  const elsewhere = await exportGraph(fixture, scopeIri + '-elsewhere');
+  const elsewhere = await exportGraph(fixture, { scopeIri: scopeIri + '-elsewhere' });
   assert.equal(elsewhere.countQuads(wall, type, null), 0);
 
   const laterPlan = structuredClone(fixture);
@@ -243,9 +250,54 @@ test('IDs are scoped by plan and storey, not by revision, labels, or coincident 
   assert.equal(
     later.countQuads(
       null,
-      term('bp', 'sourceRecordRevision'),
+      term('bp', 'sourceRecordVersion'),
       literal(laterPlan.source.recordVersion)
     ),
     1
   );
+});
+
+test('fingerprints the compact snapshot without promoting a supplied record version to a revision', async () => {
+  const original = await exportGraph(fixture);
+  const [building] = kind(original, 'bot', 'Building');
+  const [wall] = byLabel(original, 'W3');
+  const digest = term('bp', 'sourcePlanSha256');
+  const [originalHash] = original.getObjects(building, digest, null);
+  assert.match(originalHash.value, /^[a-f0-9]{64}$/);
+
+  const reordered = JSON.parse(
+    JSON.stringify(fixture, (_, value) =>
+      value && typeof value === 'object' && !Array.isArray(value)
+        ? Object.fromEntries(Object.entries(value).reverse())
+        : value
+    )
+  );
+  const identical = await exportGraph(reordered);
+  assert.deepEqual(identical.getObjects(building, digest, null), [originalHash]);
+
+  const changed = structuredClone(fixture);
+  changed.floors[0].walls.find(({ name }) => name === 'W3').openings[0].name = 'Renamed door';
+  const after = await exportGraph(changed);
+  assert.equal(after.countQuads(wall, type, term('bp', 'SurveyWall')), 1);
+  assert.notDeepEqual(after.getObjects(building, digest, null), [originalHash]);
+  const revision = term('bp', 'sourceRecordRevision');
+  const version = term('bp', 'sourceRecordVersion');
+  for (const graph of [original, after]) {
+    assert.deepEqual(graph.getObjects(building, revision, null), []);
+    assert.deepEqual(graph.getObjects(building, version, null), [
+      literal(fixture.source.recordVersion),
+    ]);
+  }
+
+  const sourceRevision = 'survey-revision-2';
+  const sourcePlanIri = 'https://survey.example.org/artifacts/plan.json?revision=2';
+  const located = await exportGraph(changed, { sourceRevision, sourcePlanIri });
+  assert.deepEqual(
+    located.getObjects(building, digest, null),
+    after.getObjects(building, digest, null)
+  );
+  assert.deepEqual(located.getObjects(building, revision, null), [literal(sourceRevision)]);
+  assert.deepEqual(located.getObjects(building, term('bp', 'sourceCompactPlan'), null), [
+    namedNode(sourcePlanIri),
+  ]);
 });

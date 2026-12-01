@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>BuildingPlan topology preview</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #152e2a;
+        background: #f3f5ef;
+        font-synthesis: none;
+        --muted: #50635c;
+        --line: #d7dfd7;
+        --surface: #fff;
+        --accent: #185f51;
+        --tint: #e5f3ed;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      dl,
+      dd {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+        letter-spacing: -0.035em;
+      }
+      h2 {
+        font-size: 1.25rem;
+      }
+      h3 {
+        font-size: 1rem;
+      }
+      button,
+      select {
+        font: inherit;
+      }
+      button,
+      summary,
+      select {
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      code {
+        font:
+          0.78rem ui-monospace,
+          monospace;
+        overflow-wrap: anywhere;
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 0.88rem;
+        line-height: 1.45;
+      }
+      .wrap {
+        max-width: 77rem;
+        margin-inline: auto;
+        padding: 1.3rem clamp(1rem, 3vw, 2.5rem) 2rem;
+      }
+      .hero {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding: 0.6rem 0 1.3rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .source {
+        overflow-wrap: anywhere;
+      }
+      .storey-picker {
+        display: grid;
+        gap: 0.32rem;
+        font-weight: 600;
+      }
+      .storey-picker select {
+        color: inherit;
+        background: var(--surface);
+        border: 1px solid #aebfb7;
+        border-radius: 0.5rem;
+        padding: 0.55rem;
+        width: min(18rem, 100%);
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        gap: clamp(0.8rem, 2vw, 1.4rem);
+        margin-top: 1.2rem;
+        align-items: start;
+      }
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 0.85rem;
+        padding: 1.2rem;
+        min-width: 0;
+      }
+      .panel > * + * {
+        margin-top: 1rem;
+      }
+      .panel-content {
+        display: grid;
+        gap: 0.65rem;
+      }
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.5rem;
+        align-items: baseline;
+        flex-wrap: wrap;
+      }
+      .rooms,
+      .walls,
+      .contacts,
+      .openings,
+      .spans {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        gap: 0.65rem;
+      }
+      .rooms {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+      }
+      .walls {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+        align-items: start;
+      }
+      .entity,
+      .wall-button {
+        border: 1px solid var(--line);
+        border-radius: 0.55rem;
+        padding: 0.6rem 0.72rem;
+        overflow-wrap: anywhere;
+      }
+      .stack > * {
+        display: block;
+      }
+      .wall-button {
+        background: var(--surface);
+        color: inherit;
+        text-align: left;
+        width: 100%;
+      }
+      .wall-button:hover,
+      .wall-button[aria-pressed='true'],
+      .entity.is-related {
+        background: var(--tint);
+        border-color: var(--accent);
+      }
+      .wall-button .name {
+        font-weight: 650;
+      }
+      .host-children {
+        margin: 0.35rem 0 0 0.58rem;
+        padding: 0.05rem 0 0.05rem 0.62rem;
+        border-left: 1px solid #aebfb7;
+        list-style: none;
+      }
+      .host-children li + li {
+        margin-top: 0.2rem;
+      }
+      .links {
+        display: grid;
+        grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr) minmax(0, 1.4fr);
+        align-items: center;
+        gap: 0.45rem;
+        margin: 0;
+      }
+      .link-node {
+        background: var(--tint);
+        border-radius: 0.45rem;
+        padding: 0.45rem 0.35rem;
+        text-align: center;
+        overflow-wrap: anywhere;
+      }
+      .link-interface {
+        text-align: center;
+      }
+      .link-room {
+        background: #f3f5ef;
+      }
+      .contact {
+        border: 1px solid var(--line);
+        border-left: 3px solid var(--accent);
+        border-radius: 0.5rem;
+        padding: 0.7rem;
+        overflow-wrap: anywhere;
+      }
+      .contact header {
+        display: flex;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+        align-items: baseline;
+        padding-bottom: 0.45rem;
+      }
+      .contact header span:first-child {
+        font-weight: 650;
+      }
+      .contact .spans {
+        margin-top: 0.55rem;
+      }
+      .span {
+        border-top: 1px solid var(--line);
+        padding-top: 0.55rem;
+      }
+      .span dl {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+        gap: 0.45rem;
+      }
+      dd {
+        font-variant-numeric: tabular-nums;
+      }
+      summary {
+        color: var(--accent);
+        font-size: 0.88rem;
+      }
+      details > * + * {
+        margin-top: 0.35rem;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      @media (max-width: 47rem) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      @media (max-width: 24rem) {
+        .link-interface {
+          font-size: 0.75rem;
+          white-space: nowrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <div>
+          <h1>BuildingPlan topology</h1>
+          <p id="source" class="muted source" hidden></p>
+        </div>
+        <label id="storey-picker" class="storey-picker" for="storey">
+          Storey
+          <select id="storey"></select>
+        </label>
+      </header>
+      <main class="layout">
+        <section class="panel" aria-labelledby="overview-heading">
+          <h2 id="overview-heading">Storey overview</h2>
+          <p id="empty-plan" class="muted" hidden>No storeys in this export.</p>
+          <div id="room-group" class="section-head">
+            <h3>Rooms</h3>
+            <span id="room-count" class="muted"></span>
+          </div>
+          <ul id="rooms" class="rooms" aria-label="Rooms"></ul>
+          <div id="wall-group" class="section-head">
+            <h3>Physical walls</h3>
+            <span id="wall-count" class="muted"></span>
+          </div>
+          <ul id="walls" class="walls" aria-label="Physical walls"></ul>
+        </section>
+        <section class="panel" id="wall-details" aria-labelledby="wall-heading">
+          <h2 id="wall-heading">Wall details</h2>
+          <p id="pick-wall" class="muted">
+            Select a wall to see its room contacts and span measurements.
+          </p>
+          <div id="wall-detail-body" hidden></div>
+        </section>
+      </main>
+      <p id="selection-status" role="status" class="sr-only"></p>
+    </div>
+    <script id="topology-data" type="application/json">
+      "TOPOLOGY_DATA"
+    </script>
+    <script>
+      const find = (id) => document.getElementById(id);
+      const data = JSON.parse(find('topology-data').textContent);
+      const storeyPicker = find('storey');
+      const roomList = find('rooms');
+      const wallList = find('walls');
+      const detailBody = find('wall-detail-body');
+      const viewport = matchMedia('(max-width: 47rem)');
+      let selectedWall;
+
+      function element(tag, classes, text) {
+        const node = document.createElement(tag);
+        if (classes) node.className = classes;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function localLabel(entity) {
+        return entity.id && entity.name !== entity.id
+          ? entity.name + ' · ' + entity.id
+          : entity.name;
+      }
+
+      function repeatedNames(entries) {
+        const seen = new Set();
+        const repeated = new Set();
+        for (const { name } of entries) {
+          if (seen.has(name)) repeated.add(name);
+          seen.add(name);
+        }
+        return repeated;
+      }
+
+      function appendName(node, entity, duplicates, nameClass = '') {
+        node.append(element('span', nameClass, entity.name));
+        if (duplicates.has(entity.name)) {
+          node.append(element('code', 'muted', entity.id ?? entity.iri));
+        }
+      }
+
+      function sourceReference(entity) {
+        const group = element('details');
+        group.append(element('summary', '', 'Source IRI'), element('code', '', entity.iri));
+        return group;
+      }
+
+      function emptyItem(message) {
+        return element('li', 'muted', message);
+      }
+
+      function appendValue(list, label, value) {
+        const field = element('div');
+        field.append(element('dt', 'muted', label), element('dd', '', value ?? 'Not recorded'));
+        list.append(field);
+      }
+
+      function intervalLabel([start, end]) {
+        return start == null || end == null ? null : start + ' to ' + end + ' m';
+      }
+
+      function spanRow(span, pathLabel) {
+        const item = element('li', 'span');
+        const readings = element('dl');
+        appendValue(readings, 'Wall interval', intervalLabel(span.wallInterval));
+        appendValue(readings, pathLabel + ' interval', intervalLabel(span.edgeInterval));
+        appendValue(readings, 'Edge index (zero-based)', span.edgeIndex);
+        appendValue(readings, 'Direction', span.direction);
+        item.append(readings);
+        if (span.axisId) item.append(element('p', 'muted', 'Axis: ' + span.axisId));
+        return item;
+      }
+
+      function contactRow(contact) {
+        const item = element('li', 'contact');
+        const heading = element('header');
+        heading.append(element('span', '', localLabel(contact.room)));
+        if (contact.sideId) heading.append(element('span', 'muted', 'Side: ' + contact.sideId));
+        const pathLabel = contact.edgeReference === 'freeWallPath' ? 'Free-wall path' : 'Room edge';
+        const spans = element('ul', 'spans');
+        spans.setAttribute('aria-label', 'Contact spans');
+        for (const span of contact.spans) spans.append(spanRow(span, pathLabel));
+        if (!contact.spans.length) spans.append(emptyItem('No recorded spans.'));
+        item.append(heading, sourceReference(contact), spans);
+        return item;
+      }
+
+      function openingText(opening) {
+        if (!opening.kind || opening.name === opening.id) return opening.name;
+        return opening.name.toLowerCase().includes(opening.kind)
+          ? opening.name
+          : opening.name + ' · ' + opening.kind;
+      }
+
+      function contactGraph(wall) {
+        const graph = element('figure', 'links');
+        graph.setAttribute('aria-label', 'Interfaces linking the selected wall to rooms');
+        const wallNode = element('span', 'link-node', wall.name);
+        wallNode.style.gridRow = '1 / span ' + wall.contacts.length;
+        graph.append(wallNode);
+        for (const contact of wall.contacts) {
+          graph.append(
+            element('span', 'link-interface muted', '← Interface →'),
+            element('span', 'link-node link-room', localLabel(contact.room))
+          );
+        }
+        return graph;
+      }
+
+      function showWall(wall) {
+        selectedWall = wall;
+        const roomsInContact = new Set(wall?.contacts.map(({ room }) => room.iri));
+        for (const room of roomList.children) {
+          room.classList.toggle('is-related', roomsInContact.has(room.dataset.iri));
+        }
+        for (const button of wallList.querySelectorAll('button')) {
+          button.setAttribute('aria-pressed', String(button.dataset.iri === wall?.iri));
+        }
+
+        find('wall-heading').textContent = wall ? 'Wall ' + wall.name : 'Wall details';
+        find('pick-wall').hidden = Boolean(wall);
+        detailBody.hidden = !wall;
+        detailBody.replaceChildren();
+        if (!wall) {
+          find('selection-status').textContent = '';
+          return;
+        }
+
+        const details = element('div', 'panel-content');
+
+        const host = element('ul', 'openings');
+        host.setAttribute('aria-label', 'Hosted openings');
+        for (const opening of wall.openings) {
+          const item = element('li', 'entity');
+          item.append(element('p', '', openingText(opening)), sourceReference(opening));
+          host.append(item);
+        }
+        if (!wall.openings.length) host.append(emptyItem('No hosted openings.'));
+
+        const contacts = element('ul', 'contacts');
+        contacts.setAttribute('aria-label', 'Room contacts');
+        for (const contact of wall.contacts) contacts.append(contactRow(contact));
+        if (!wall.contacts.length) contacts.append(emptyItem('No recorded room contacts.'));
+
+        if (wall.contacts.length) details.append(contactGraph(wall));
+        details.append(
+          sourceReference(wall),
+          element('h3', '', 'Hosted openings'),
+          host,
+          element('h3', '', 'Room contacts'),
+          contacts
+        );
+        detailBody.append(details);
+        find('selection-status').textContent =
+          wall.name + ' selected. Room contacts: ' + wall.contacts.length + '.';
+      }
+
+      function renderStorey() {
+        const storey = data.storeys[Number(storeyPicker.value)];
+        const roomNames = repeatedNames(storey.rooms);
+        const wallNames = repeatedNames(storey.walls);
+        roomList.replaceChildren();
+        wallList.replaceChildren();
+        for (const room of storey.rooms) {
+          const item = element('li', 'entity stack');
+          item.dataset.iri = room.iri;
+          appendName(item, room, roomNames);
+          roomList.append(item);
+        }
+        for (const wall of storey.walls) {
+          const item = element('li');
+          const button = element('button', 'wall-button stack');
+          button.type = 'button';
+          button.dataset.iri = wall.iri;
+          button.setAttribute('aria-controls', 'wall-details');
+          appendName(button, wall, wallNames, 'name');
+          button.addEventListener('click', (event) => {
+            showWall(selectedWall === wall ? undefined : wall);
+            if (selectedWall && event.detail > 0 && viewport.matches) {
+              find('wall-details').scrollIntoView({ block: 'start' });
+            }
+          });
+          item.append(button);
+          if (wall.openings.length) {
+            const openings = element('ul', 'host-children muted');
+            openings.setAttribute('aria-label', 'Hosted by ' + wall.name);
+            for (const opening of wall.openings)
+              openings.append(element('li', '', openingText(opening)));
+            item.append(openings);
+          }
+          wallList.append(item);
+        }
+        find('room-count').textContent = storey.rooms.length;
+        find('wall-count').textContent = storey.walls.length;
+        if (!storey.rooms.length) roomList.append(emptyItem('No rooms in this storey.'));
+        if (!storey.walls.length) wallList.append(emptyItem('No physical walls in this storey.'));
+        showWall();
+      }
+
+      const source = find('source');
+      if (data.recordId || data.revision) {
+        source.textContent = [
+          data.recordId ? 'Record: ' + data.recordId : null,
+          data.revision ? 'Revision: ' + data.revision : null,
+        ]
+          .filter(Boolean)
+          .join(' · ');
+        source.hidden = false;
+      }
+      if (data.storeys.length) {
+        const storeyNames = repeatedNames(data.storeys);
+        for (const [index, storey] of data.storeys.entries()) {
+          storeyPicker.add(
+            new Option(storeyNames.has(storey.name) ? localLabel(storey) : storey.name, index)
+          );
+        }
+        storeyPicker.addEventListener('change', renderStorey);
+        renderStorey();
+      } else {
+        for (const id of [
+          'storey-picker',
+          'room-group',
+          'wall-group',
+          'rooms',
+          'walls',
+          'wall-details',
+        ]) {
+          find(id).hidden = true;
+        }
+        find('empty-plan').hidden = false;
+      }
+    </script>
+  </body>
+</html>

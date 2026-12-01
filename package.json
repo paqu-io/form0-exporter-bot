@@ -17,8 +17,9 @@
   "scripts": {
     "test": "node --test",
     "example": "node scripts/export-example.mjs",
-    "format": "prettier --write \"src/**/*.js\" \"tests/**/*.js\" \"scripts/**/*.mjs\" \"examples/*.json\" package.json README.md SECURITY.md SUPPORT.md CONTRIBUTING.md \".github/workflows/*.yml\"",
-    "format:check": "prettier --check \"src/**/*.js\" \"tests/**/*.js\" \"scripts/**/*.mjs\" \"examples/*.json\" package.json README.md SECURITY.md SUPPORT.md CONTRIBUTING.md \".github/workflows/*.yml\"",
+    "preview": "node scripts/preview.mjs",
+    "format": "prettier --write \"src/**/*.js\" \"tests/**/*.js\" \"scripts/**/*.{mjs,html}\" \"examples/*.json\" package.json README.md SECURITY.md SUPPORT.md CONTRIBUTING.md \".github/workflows/*.yml\"",
+    "format:check": "prettier --check \"src/**/*.js\" \"tests/**/*.js\" \"scripts/**/*.{mjs,html}\" \"examples/*.json\" package.json README.md SECURITY.md SUPPORT.md CONTRIBUTING.md \".github/workflows/*.yml\"",
     "package:check": "node scripts/check-package-contents.mjs",
     "security:audit:prod": "npm audit --omit=dev --omit=peer --audit-level=high",
     "check": "npm run format:check && npm test",

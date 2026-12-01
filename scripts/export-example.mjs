@@ -1,13 +1,9 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
 import { DataFactory, Parser, Store } from 'n3';
-import { convertBuildingPlanToBot } from 'form0-exporter-bot';
+import { exportExamplePlan } from './example-plan.mjs';
 
-const source = new URL('../examples/building-plan-compact.json', import.meta.url);
 const output = process.argv[2] ?? new URL('../examples/building-plan.ttl', import.meta.url);
-const plan = JSON.parse(await readFile(source, 'utf8'));
-const { conforms, diagnostics, turtle } = await convertBuildingPlanToBot(plan, {
-  scopeIri: 'https://example.invalid/surveys/staggered-rooms/plan',
-});
+const { conforms, diagnostics, turtle } = await exportExamplePlan();
 if (!conforms) {
   console.error(JSON.stringify(diagnostics, null, 2));
   process.exitCode = 1;

@@ -66,6 +66,28 @@ flowchart LR
 Each contact links to both its room and W3. The diagram does not imply a
 room-to-room adjacency or a route through the door.
 
+## Explore a topology preview
+
+1. Run `npm run preview` to generate `examples/building-plan-preview.html`.
+   It uses the bundled example and does not require running `npm run example` first.
+2. Open that HTML file in a browser. The storey overview shows rooms, physical
+   walls, and which openings each wall hosts.
+3. Select **W3**. The two bedrooms highlight, and the details panel shows their
+   separate interfaces, side IDs, wall and room-edge intervals, and zero-based
+   edge indices. Select **W1** to compare its single room contact.
+
+To preview your own full Turtle export, give the script an input and a new output path:
+
+```bash
+npm run preview -- path/to/building-plan.ttl examples/survey-preview.html
+```
+
+The HTML runs offline. It is a read-only view of the same RDF resource IDs
+and relationships, not another exchange format. It leaves out span nodes
+in the overview and shows their recorded values on selection; it does not
+reconstruct a floor plan or validate an existing Turtle input. Use the full
+Turtle for exchange and SHACL validation.
+
 ## 🚀 Usage
 
 ```js

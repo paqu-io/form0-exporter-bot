@@ -178,10 +178,10 @@ against `package.json`, runs the release checks, and publishes with the reposito
 `NPM_TOKEN` when configured. Prerelease versions use the npm `next` tag.
 
 GitHub issues are routed through the shared form0 project workflow. The
-`@claude` workflow uses `CLAUDE_CODE_OAUTH_TOKEN`. Pushing a version tag that
-matches `package.json` opens a release-notes issue using
-`CLAUDE_RELEASE_ACCESS_TOKEN` and creates a draft GitHub release. Review the
-notes before publishing the release; pushing the tag alone does not publish to npm.
+`@claude` workflow uses `CLAUDE_CODE_OAUTH_TOKEN`. Pushing a `v*` tag opens a
+release-notes issue using `CLAUDE_RELEASE_ACCESS_TOKEN` and creates a draft
+GitHub release. Review the notes before publishing the release; pushing the
+tag alone does not publish to npm.
 
 ## 📚 Documentation
 

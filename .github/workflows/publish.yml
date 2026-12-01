@@ -5,8 +5,10 @@ on:
     types:
       - published
 
+# Add permissions block at the top level of the workflow
 permissions:
   contents: read
+  packages: write
 
 jobs:
   publish:
@@ -28,23 +30,33 @@ jobs:
       - name: Verify release tag
         shell: bash
         run: |
+          release_version="${GITHUB_REF#refs/tags/}"
           package_version="$(node -p "require('./package.json').version")"
-          if [[ "${GITHUB_REF_NAME#v}" != "$package_version" ]]; then
-            echo "Release tag $GITHUB_REF_NAME does not match package version $package_version."
+          if [[ "${release_version#v}" != "$package_version" ]]; then
+            echo "Release tag $release_version does not match package version $package_version."
             exit 1
           fi
+          echo "VERSION=$release_version" >> "$GITHUB_ENV"
 
       - name: Run release checks
         run: npm run release:check
 
-      - name: Publish to npm
-        shell: bash
+      - name: Determine npm distribution tag
+        id: check_version
         run: |
-          package_version="$(node -p "require('./package.json').version")"
-          if [[ "$package_version" == *-* ]]; then
-            npm publish --tag next
+          if [[ ! "${{ env.VERSION }}" =~ - ]]; then
+            echo "STABLE=true" >> $GITHUB_ENV
           else
+            echo "STABLE=false" >> $GITHUB_ENV
+          fi
+
+      # Publish to npm.
+      - name: Publish to npm
+        run: |
+          if [[ "${{ env.STABLE }}" == "true" ]]; then
             npm publish
+          else
+            npm publish --tag next
           fi
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
